@@ -245,7 +245,7 @@ function Notifications() {
             {items.map((n) => (
               <li key={n.id}>
                 <button type="button" onClick={() => { read(n.read_at ? [] : [n.id]); close(); router.push(n.href); }} className="w-full rounded-lg px-3 py-2.5 text-left hover:bg-hover">
-                  <span className={clsx("block text-sm", n.read_at ? "text-ink-2" : "font-semibold")}>{n.title}{!n.read_at && <span className="sr-only"> (unread)</span>}</span>
+                  <span className={clsx("block text-sm wrap-anywhere", n.read_at ? "text-ink-2" : "font-semibold")}>{n.title}{!n.read_at && <span className="sr-only"> (unread)</span>}</span>
                   <span className="block text-[0.8125rem] text-ink-3">{n.body}</span>
                 </button>
               </li>

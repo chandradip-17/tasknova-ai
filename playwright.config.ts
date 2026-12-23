@@ -21,7 +21,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   workers: 3, // more browsers than this starve each other on a laptop
-  timeout: 40_000,
+  timeout: LIVE ? 100_000 : 40_000, // a deployed site is checked over the internet
   expect: { timeout: 10_000 },
   reporter: [["list"]],
   // Uses an installed browser instead of downloading one. PW_CHANNEL=msedge also works when Edge isn't open.

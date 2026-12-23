@@ -84,7 +84,7 @@ export function TaskRow({ task, now, scored, showReason, showScore = true }: { t
       <span className="relative z-10 pt-0.5"><CompleteToggle task={task} /></span>
       <div className="min-w-0 flex-1">
         {/* The title button's ::after covers the row, so the whole row opens the task with one tab stop. */}
-        <button type="button" onClick={() => openTask(task.id)} className={clsx("block w-full text-left font-medium leading-snug after:absolute after:inset-0 after:rounded-xl", done && "text-ink-3 line-through decoration-line-strong")}>
+        <button type="button" onClick={() => openTask(task.id)} className={clsx("block w-full text-left font-medium leading-snug wrap-anywhere after:absolute after:inset-0 after:rounded-xl", done && "text-ink-3 line-through decoration-line-strong")}>
           {task.title}
         </button>
         {showReason && scored && <p className="mt-0.5 text-sm text-ink-2">{scored.reason}</p>}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { clip } from "./text";
 import { addDays, atMinute, weekdayOf } from "./time";
 import { ENERGIES, PRIORITIES, type Preferences } from "./types";
 
@@ -52,7 +53,7 @@ export interface PlanCheck {
 export const PLAN_LIMITS = { phases: 8, tasksPerPhase: 12, tasks: 60, days: 365 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(Number.isFinite(n) ? n : lo)));
-const text = (s: string, max: number) => s.replace(/\s+/g, " ").trim().slice(0, max);
+const text = (s: string, max: number) => clip(s.replace(/\s+/g, " ").trim(), max);
 
 /**
  * Turns an untrusted plan into a safe one: bounds every number, drops unknown or

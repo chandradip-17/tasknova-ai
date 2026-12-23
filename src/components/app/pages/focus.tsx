@@ -69,7 +69,7 @@ function Running({ timer }: { timer: FocusTimer }) {
   const left = remainingMs(timer, now);
   return (
     <div className="grid justify-items-center gap-6 text-center">
-      <div className="max-w-md">
+      <div className="max-w-md wrap-anywhere">
         <p className="text-sm text-ink-3">{isBreak ? "Break" : running ? "Focusing on" : "Paused"}</p>
         <h2 className="mt-1 text-xl font-semibold">{isBreak ? "Look away from the screen" : (task?.title ?? "Open focus")}</h2>
         {nextStep && !isBreak && <p className="mt-1 text-sm text-ink-2">Next step: {nextStep.title}</p>}

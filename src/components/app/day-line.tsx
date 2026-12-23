@@ -61,7 +61,7 @@ export function DayLine({ day, now, items, startMin, endMin, timezone, interacti
         {ticks.map((m) => <span key={m} className="absolute" style={{ left: `${((m - startMin) / (endMin - startMin)) * 100}%` }}>{clockFromMinutes(m)}</span>)}
       </div>
       {interactive && (
-        <p className="mt-2 text-sm text-ink-2">
+        <p className="mt-2 text-sm text-ink-2 wrap-anywhere">
           {current ? <>Now: <span className="font-medium text-ink">{current.title}</span> until {formatClock(current.ends_at, timezone)}.</> : next ? <>Next: <span className="font-medium text-ink">{next.title}</span> at {formatClock(next.starts_at, timezone)}.</> : minuteOfDay(now, timezone) >= endMin ? "Your working day is over." : "Nothing else is scheduled today."}
         </p>
       )}

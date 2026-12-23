@@ -181,7 +181,7 @@ function BoardCard({ task, scored, now }: { task: Task; scored?: Scored; now: Da
   return (
     <li ref={(el) => { drag.setNodeRef(el); drop.setNodeRef(el); }} className={clsx("rounded-xl border bg-raised p-3 transition-[opacity,border-color]", drag.isDragging && "opacity-40", drop.isOver ? "border-violet" : "border-line")}>
       <div className="flex items-start gap-1">
-        <button type="button" className={clsx("min-w-0 flex-1 text-left text-sm font-medium leading-snug hover:underline", task.completed_at && "text-ink-3")} onClick={() => openTask(task.id)}>{task.title}</button>
+        <button type="button" className={clsx("min-w-0 flex-1 text-left text-sm font-medium leading-snug wrap-anywhere hover:underline", task.completed_at && "text-ink-3")} onClick={() => openTask(task.id)}>{task.title}</button>
         <IconButton label={`Move ${task.title}`} icon={GripVertical} className="-mr-2 -mt-1.5 !size-8 cursor-grab touch-none" {...drag.attributes} {...drag.listeners} />
       </div>
       <div className="mt-2 flex items-center gap-3 text-xs text-ink-3"><PriorityMark priority={task.priority} /><DueLabel task={task} now={now} />{scored && <span className="num ml-auto font-semibold text-violet-ink" title={scored.reason}>{scored.score}<span className="sr-only"> priority score</span></span>}</div>

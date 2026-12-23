@@ -43,3 +43,23 @@ test("a shared link has a preview image, icons and crawler files that load", asy
   for (const url of [image!, "/favicon.ico", "/icon.svg", "/robots.txt", "/sitemap.xml", ...icons.map((i: { src: string }) => i.src), await page.locator('link[rel="apple-touch-icon"]').getAttribute("href")]) expect((await page.request.get(url)).status(), url).toBe(200);
   expect(await (await page.request.get("/robots.txt")).text()).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
 });
+
+test("one long unbroken word doesn't push a page off the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/demo");
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await page.keyboard.press("n");
+  await page.getByRole("dialog").getByRole("textbox").first().fill(`${"Unbroken".repeat(25)} today !critical`);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  for (const path of ["/app", "/app/tasks", "/app/planner", "/app/calendar", "/app/review"]) {
+    await page.goto(path);
+    await page.getByRole("heading", { level: 1 }).first().waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);
+  }
+});
+
+test("a wrong address gets a helpful page", async ({ page }) => {
+  expect((await page.goto("/no-such-page"))!.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn't exist");
+});

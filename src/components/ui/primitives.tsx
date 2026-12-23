@@ -53,7 +53,7 @@ export function CardTitle({ children, aside, hint }: { children: ReactNode; asid
 export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0">
+      <div className="min-w-0 wrap-anywhere">
         <h1 className="text-2xl font-semibold sm:text-[1.75rem]">{title}</h1>
         {description && <p className="mt-1 max-w-[62ch] text-ink-2">{description}</p>}
       </div>
@@ -134,11 +134,11 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
   );
 }
 
-export function EmptyState({ icon: Icon, title, children, action }: { icon: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon: Icon, title, as: Heading = "h3", children, action }: { icon: LucideIcon; title: string; as?: "h1" | "h3"; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="grid justify-items-center gap-2 px-4 py-10 text-center">
       <span className="mb-1 grid size-11 place-items-center rounded-xl bg-violet-soft text-violet-ink"><Icon className="size-5" aria-hidden /></span>
-      <h3 className="font-semibold">{title}</h3>
+      <Heading className="font-semibold">{title}</Heading>
       {children && <p className="max-w-[44ch] text-sm text-ink-2">{children}</p>}
       {action && <div className="mt-3 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
@@ -206,7 +206,7 @@ export function ConfirmButton({ title, body, confirm, onConfirm, children, ...re
           <Button variant="danger" loading={busy} onClick={async () => { setBusy(true); await onConfirm(); setBusy(false); setOpen(false); }}>{confirm}</Button>
         </>}
       >
-        <p className="text-ink-2">{body}</p>
+        <p className="text-ink-2 wrap-anywhere">{body}</p>
       </Modal>
     </>
   );

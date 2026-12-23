@@ -44,14 +44,14 @@ function GoalCard({ goal }: { goal: Goal }) {
   const current = milestones.find((m) => !m.completed_at);
   return (
     <Link href={`/app/goals/${goal.id}`} className="card block p-5 transition-colors hover:border-line-strong">
-      <div className="flex items-start justify-between gap-4"><h2 className="text-lg font-semibold leading-snug">{goal.title}</h2><span className="num text-lg font-semibold text-violet-ink">{p.percent}%</span></div>
+      <div className="flex items-start justify-between gap-4"><h2 className="text-lg font-semibold leading-snug wrap-anywhere">{goal.title}</h2><span className="num text-lg font-semibold text-violet-ink">{p.percent}%</span></div>
       <p className="num mt-1 text-sm text-ink-3">{p.done} of {p.total} tasks{left !== null && goal.status === "active" ? (left >= 0 ? `, ${left} days left` : `, ${-left} days past target`) : ""}</p>
       {milestones.length > 0 ? (
         <div className="mt-4 flex gap-1" role="img" aria-label={`${milestones.filter((m) => m.completed_at).length} of ${milestones.length} milestones finished`}>
           {milestones.map((m) => { const mine = tasks.filter((t) => t.milestone_id === m.id); const done = mine.length ? mine.filter((t) => t.completed_at).length / mine.length : m.completed_at ? 1 : 0; return <span key={m.id} className="h-2 flex-1 overflow-hidden rounded-full bg-violet-soft" title={m.title}><span className="block h-full origin-left bg-violet" style={{ transform: `scaleX(${done})` }} /></span>; })}
         </div>
       ) : <Progress value={p.percent} label="Progress" className="mt-4" />}
-      {current && <p className="mt-3 text-sm text-ink-2">Now: {current.title}</p>}
+      {current && <p className="mt-3 text-sm text-ink-2 wrap-anywhere">Now: {current.title}</p>}
     </Link>
   );
 }
@@ -98,7 +98,7 @@ export function GoalPage({ id }: { id: string }) {
             <section key={m.id} className="card p-2 pt-4">
               <div className="mb-2 flex items-start gap-3 px-3">
                 <span className={`num mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-sm font-semibold ${m.completed_at ? "bg-good text-bg" : "bg-violet-soft text-violet-ink"}`}>{m.completed_at ? <Check className="size-4" aria-label="Finished" /> : i + 1}</span>
-                <div className="min-w-0 flex-1"><h2 className="font-semibold">{m.title}</h2><p className="text-sm text-ink-2">{m.description}</p></div>
+                <div className="min-w-0 flex-1 wrap-anywhere"><h2 className="font-semibold">{m.title}</h2><p className="text-sm text-ink-2">{m.description}</p></div>
                 <p className="num whitespace-nowrap text-right text-sm text-ink-3">{done}/{items.length}{m.target_date && <span className="block">by {formatDay(m.target_date, { month: "short", day: "numeric" })}</span>}</p>
               </div>
               {items.map((t) => <TaskRow key={t.id} task={t} scored={scores.get(t.id)} now={now} />)}

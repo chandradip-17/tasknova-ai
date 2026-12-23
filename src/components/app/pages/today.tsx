@@ -80,7 +80,7 @@ function NextUp({ scored }: { scored: ReturnType<typeof useRanked>[number] }) {
     <section className="relative overflow-hidden rounded-2xl border border-violet/40 bg-raised p-5 shadow-card sm:p-6">
       <NovaStar className="pointer-events-none absolute -right-10 -top-12 size-44 text-violet opacity-[0.09]" />
       <h2 className="flex items-center gap-2 text-sm font-medium text-violet-ink"><NovaStar className="size-4" />Do this next</h2>
-      <button type="button" onClick={() => openTask(task.id)} className="mt-2 block text-left text-xl font-semibold leading-snug tracking-[-0.02em] hover:underline sm:text-2xl">{task.title}</button>
+      <button type="button" onClick={() => openTask(task.id)} className="mt-2 block text-left text-xl font-semibold leading-snug wrap-anywhere tracking-[-0.02em] hover:underline sm:text-2xl">{task.title}</button>
       <p className="mt-2 max-w-[60ch] text-ink-2">{scored.reason} It should take about {formatMinutes(task.estimate_minutes)}.</p>
       <div className="mt-5 flex flex-wrap gap-2">
         <Button variant="primary" icon={Play} onClick={() => startFocus(task.id)}>Start focus</Button>
@@ -132,8 +132,8 @@ function Nudges({ now }: { now: Date }) {
   return (
     <Card>
       <h2 className="flex items-center gap-2 font-semibold"><HeartHandshake className="size-[1.125rem] text-violet-ink" aria-hidden />A gentle nudge</h2>
-      <p className="mt-1.5 font-medium">{nudge.title}</p>
-      <p className="mt-1 text-sm text-ink-2">{nudge.message}</p>
+      <p className="mt-1.5 font-medium wrap-anywhere">{nudge.title}</p>
+      <p className="mt-1 text-sm text-ink-2 wrap-anywhere">{nudge.message}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {nudge.actions.map((a, i) => <Button key={a} size="sm" variant={i === 0 ? "nova" : "ghost"} onClick={act[a].run}>{act[a].label}</Button>)}
         <Button size="sm" variant="ghost" onClick={() => setHidden([...hidden, nudge.id])}>Not now</Button>
@@ -178,7 +178,7 @@ function GoalsCard() {
         <ul className="grid gap-4">
           {goals.map((g) => {
             const p = goalProgress(g.id, tasks);
-            return <li key={g.id}><Link href={`/app/goals/${g.id}`} className="group block"><span className="mb-1.5 flex items-baseline justify-between gap-3"><span className="font-medium leading-snug group-hover:underline">{g.title}</span><span className="num text-sm text-ink-3">{p.percent}%</span></span><Progress value={p.percent} label={`${g.title} progress`} /></Link></li>;
+            return <li key={g.id}><Link href={`/app/goals/${g.id}`} className="group block"><span className="mb-1.5 flex items-baseline justify-between gap-3"><span className="font-medium leading-snug wrap-anywhere group-hover:underline">{g.title}</span><span className="num text-sm text-ink-3">{p.percent}%</span></span><Progress value={p.percent} label={`${g.title} progress`} /></Link></li>;
           })}
         </ul>
       )}

@@ -1,3 +1,4 @@
+import { clip } from "../text";
 import type { PlanDraft, PlanPhase } from "../plan";
 import type { Energy, Priority } from "../types";
 
@@ -271,12 +272,12 @@ export function parseTimeframe(goal: string): number | null {
 
 export function parseSubject(goal: string): string {
   const m = /\b(?:learn|study|master|get better at|improve my|practi[cs]e|become fluent in)\s+(?:how to\s+)?(.+?)(?=\s+(?:in|within|by|over|before|for|to)\b|[.,!?]|$)/i.exec(goal);
-  return m?.[1]?.trim().slice(0, 60) || "the subject";
+  return clip(m?.[1]?.trim() ?? "", 60) || "the subject";
 }
 
 const cleanTitle = (goal: string) => {
   const t = goal.trim().replace(/[.!?]+$/, "").replace(/^(i\s+(want|need|would like|'d like|plan|have)\s+to|i'm going to|help me(\s+to)?|please)\s+/i, "");
-  return (t.charAt(0).toUpperCase() + t.slice(1)).slice(0, 160) || "New goal";
+  return clip(t.charAt(0).toUpperCase() + t.slice(1), 160) || "New goal";
 };
 
 export function templatePlan(goal: string, requestedDays?: number): PlanDraft {

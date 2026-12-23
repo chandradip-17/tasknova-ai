@@ -88,7 +88,7 @@ export function CalendarPage() {
 function DayPanel({ day, data, onAdd }: { day: string; data?: Day; onAdd: () => void }) {
   const { timezone: tz, work_end_min } = usePrefs();
   const empty = !data || !(data.tasks.length + data.events.length + data.blocks.length);
-  const row = "flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-hover";
+  const row = "wrap-anywhere flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-hover";
   return (
     <Card className="self-start !p-4">
       <h2 className="mb-3 px-2 font-semibold">{formatDay(day, { weekday: "long", month: "long", day: "numeric" })}</h2>

@@ -9,6 +9,7 @@ import { openTask, useUi } from "@/client/ui-state";
 import { askAi, completeTask, messageOf, run, useData, useNow, usePrefs, useWorkspace } from "@/client/workspace";
 import { activeEnergy, isOpen, scoreTask } from "@/core/engine/priority";
 import { fromLocalInput, toLocalInput } from "@/core/quick-parse";
+import { clip } from "@/core/text";
 import { ENERGIES, PRIORITIES, RECURRENCES, type Attachment, type Status, type Task } from "@/core/types";
 import { Button, ConfirmButton, Field, IconButton, Modal } from "../ui/primitives";
 import { PRIORITY_META, ScoreBreakdown, STATUS_META, useStartFocus } from "./task-bits";
@@ -132,7 +133,7 @@ function Subtasks({ task }: { task: Task }) {
       <ul className="grid">
         {items.map((s) => (
           <li key={s.id} className="group flex items-center gap-2 rounded-lg px-1 hover:bg-hover">
-            <label className="flex min-h-9 flex-1 items-center gap-3">
+            <label className="flex min-h-9 min-w-0 flex-1 items-center gap-3 wrap-anywhere">
               <input type="checkbox" className="size-4 accent-[var(--violet)]" checked={s.done} onChange={() => void run("updateSubtask", { id: s.id, done: !s.done }, { optimistic: { subtasks: [{ ...s, done: !s.done }] } })} />
               <span className={s.done ? "text-ink-3 line-through" : ""}>{s.title}</span>
             </label>
@@ -200,7 +201,7 @@ function Attachments({ task }: { task: Task }) {
         const { error } = await browserClient().storage.from("attachments").upload(storage_path, f, { contentType: f.type || "application/octet-stream" });
         if (error) throw error;
       }
-      await run("addAttachment", { kind: "file", task_id: task.id, name: f.name.slice(0, 200), storage_path, mime_type: f.type, size_bytes: f.size });
+      await run("addAttachment", { kind: "file", task_id: task.id, name: clip(f.name, 200), storage_path, mime_type: f.type, size_bytes: f.size });
     } catch {
       toast.error("The upload didn't finish. Try again.");
     }

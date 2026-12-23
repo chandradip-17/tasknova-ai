@@ -1,3 +1,4 @@
+import { clip } from "./text";
 import type { CalendarEvent, ScheduleBlock, Task } from "./types";
 
 /**
@@ -47,7 +48,7 @@ export function parseIcs(source: string, toInstant: (local: string, tzid: string
       const start = current && instant(current.DTSTART, toInstant);
       const end = current && instant(current.DTEND, toInstant);
       if (current && start && end && end > start && !current.RRULE && end.getTime() - start.getTime() <= 86_400_000)
-        events.push({ title: unescape(current.SUMMARY?.value ?? "Busy").slice(0, 300) || "Busy", starts_at: start.toISOString(), ends_at: end.toISOString(), external_id: (current.UID?.value ?? `${start.toISOString()}-${current.SUMMARY?.value ?? ""}`).slice(0, 300) });
+        events.push({ title: clip(unescape(current.SUMMARY?.value ?? "Busy"), 300) || "Busy", starts_at: start.toISOString(), ends_at: end.toISOString(), external_id: (current.UID?.value ?? `${start.toISOString()}-${current.SUMMARY?.value ?? ""}`).slice(0, 300) });
       else skipped++;
       current = null;
     } else if (current) {

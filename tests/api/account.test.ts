@@ -113,6 +113,16 @@ describe("the whole journey, stored in Postgres", () => {
     expect([s.tasks.length, s.subtasks.length, s.ai_messages.length]).toEqual([1, 1, 0]);
   });
 
+  it("still notifies when a due task has the longest title allowed", async () => {
+    await run("createTask", { title: "📚".repeat(150), due_at: new Date(Date.now() + 3_600_000).toISOString() });
+    await run("createTask", { title: "x".repeat(300), due_at: new Date(Date.now() + 3_600_000).toISOString() });
+    await run("syncNotifications");
+    expect((await load()).notifications.filter((n) => n.kind === "deadline")).toHaveLength(2);
+  });
+  it("saves a conversation whose title would be cut in the middle of an emoji", async () => {
+    await run("saveExchange", { conversation_id: null, user: `${"a".repeat(79)}🎉 and more`, assistant: "Sure.", actions: [], source: "engine" });
+    expect((await load()).ai_conversations[0]!.title).toBe(`${"a".repeat(79)}…`);
+  });
   it("reads past PostgREST's 1,000-row page", async () => {
     await api.sb.as(alice.id, "insert into tasks (title) select 'T' || n from generate_series(1, 1203) n");
     const { tasks } = await load();

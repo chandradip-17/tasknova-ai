@@ -5,6 +5,7 @@ import { minutesOf, planDay } from "./engine/planner";
 import { activeEnergy } from "./engine/priority";
 import { nextDue } from "./engine/recurrence";
 import { dueDate, PlanDraftSchema, sanitisePlan } from "./plan";
+import { clip } from "./text";
 import { AppError, recordingStore, type Patch, type Store } from "./store";
 import { addDays, dayKey, isValidTimeZone } from "./time";
 import {
@@ -210,7 +211,7 @@ export const ops = {
     const at = c.now.toISOString();
     const source = input.source === "claude" ? ("ai" as const) : ("template" as const);
     const goalId = crypto.randomUUID();
-    const project: Project = { id: crypto.randomUUID(), user_id: c.userId, goal_id: goalId, name: plan.title.slice(0, 120), description: "", color: COLORS[taskCount % COLORS.length]!, archived_at: null, created_at: at, updated_at: at };
+    const project: Project = { id: crypto.randomUUID(), user_id: c.userId, goal_id: goalId, name: clip(plan.title, 120), description: "", color: COLORS[taskCount % COLORS.length]!, archived_at: null, created_at: at, updated_at: at };
     const milestones: Milestone[] = plan.phases.map((p, i) => ({
       id: crypto.randomUUID(), user_id: c.userId, goal_id: goalId, title: p.title, description: p.description, position: i,
       start_date: addDays(today, p.start_day - 1), target_date: addDays(today, p.end_day - 1), completed_at: null, created_at: at, updated_at: at,
@@ -362,7 +363,7 @@ export const ops = {
       if (conversationId) await c.store.update("ai_conversations", conversationId, { updated_at: at });
       else {
         conversationId = crypto.randomUUID();
-        await c.store.insert("ai_conversations", [{ id: conversationId, user_id: c.userId, title: input.user.slice(0, 80), created_at: at, updated_at: at }]);
+        await c.store.insert("ai_conversations", [{ id: conversationId, user_id: c.userId, title: clip(input.user, 80), created_at: at, updated_at: at }]);
       }
       const base = { user_id: c.userId, conversation_id: conversationId };
       await c.store.insert("ai_messages", [

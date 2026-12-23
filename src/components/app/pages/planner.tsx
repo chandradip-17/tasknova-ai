@@ -162,7 +162,7 @@ function Builder({ day, now }: { day: string; now: Date }) {
                 {preview.plan.blocks.map((b) => (
                   <li key={b.starts_at} className="grid grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-2 text-sm">
                     <span className="num text-ink-3">{formatClock(b.starts_at, prefs.timezone)}–{formatClock(b.ends_at, prefs.timezone)}</span>
-                    <span className={b.kind === "break" ? "text-ink-3" : "font-medium leading-snug"}>{b.title}</span>
+                    <span className={b.kind === "break" ? "text-ink-3" : "font-medium leading-snug wrap-anywhere"}>{b.title}</span>
                     {b.task_id ? <button type="button" className="rounded-md px-1.5 py-1 text-[0.8125rem] text-ink-3 hover:bg-hover hover:text-ink" aria-label={`Leave out ${b.title}`} onClick={() => setSkipped([...skipped, b.task_id!])}>Skip</button> : <span />}
                   </li>
                 ))}
@@ -201,7 +201,7 @@ function Rescue({ now }: { now: Date }) {
               <li key={p.task_id}>
                 <label className="flex items-start gap-3">
                   <input type="checkbox" className="mt-1 size-4 accent-[var(--violet)]" checked={!off.includes(p.task_id)} onChange={() => setOff(off.includes(p.task_id) ? off.filter((x) => x !== p.task_id) : [...off, p.task_id])} />
-                  <span className="min-w-0"><span className="block font-medium leading-snug">{p.title}</span><span className="num block text-sm text-ink-2"><s className="text-ink-3">{date(p.from)}</s> to <strong className="font-semibold text-ink">{date(p.to)}</strong></span><span className="block text-[0.8125rem] text-ink-3">{p.reason}</span></span>
+                  <span className="min-w-0 wrap-anywhere"><span className="block font-medium leading-snug">{p.title}</span><span className="num block text-sm text-ink-2"><s className="text-ink-3">{date(p.from)}</s> to <strong className="font-semibold text-ink">{date(p.to)}</strong></span><span className="block text-[0.8125rem] text-ink-3">{p.reason}</span></span>
                 </label>
               </li>
             ))}

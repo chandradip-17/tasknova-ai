@@ -97,13 +97,13 @@ export function NovaPage() {
 }
 
 function Bubble({ message }: { message: Message }) {
-  if (message.role === "user") return <li className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-violet-soft px-4 py-2.5">{message.content}</li>;
+  if (message.role === "user") return <li className="ml-auto max-w-[85%] whitespace-pre-wrap wrap-anywhere rounded-2xl rounded-br-md bg-violet-soft px-4 py-2.5">{message.content}</li>;
   const actions = message.actions.flatMap((a) => { const p = NovaActionSchema.safeParse(a); return p.success ? [p.data] : []; });
   return (
     <li className="flex gap-3">
       <NovaStar className="mt-0.5 size-6 text-violet" />
       <div className="min-w-0 flex-1">
-        <div className="prose-nova max-w-[68ch]"><Markdown text={message.content} /></div>
+        <div className="prose-nova max-w-[68ch] wrap-anywhere"><Markdown text={message.content} /></div>
         {actions.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{actions.map((a, i) => <ActionButton key={i} action={a} />)}</div>}
         {message.source === "engine" && <p className="mt-2 text-[0.8125rem] text-ink-3">Answered by the built-in engine, without an AI model.</p>}
       </div>
