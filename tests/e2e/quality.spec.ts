@@ -1,0 +1,35 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const APP_PAGES = ["/app", "/app/tasks", "/app/focus", "/app/nova", "/app/goals", "/app/goals/new", "/app/planner", "/app/calendar", "/app/analytics", "/app/review", "/app/progress", "/app/settings", "/app/profile"];
+const PAGES = { "public pages and planning": ["/", "/login", "/signup", "/forgot-password", "/onboarding", ...APP_PAGES.slice(0, 4)], "the rest of the workspace": APP_PAGES.slice(4) };
+
+for (const [name, width, height, colorScheme] of [["phone, light", 375, 812, "light"], ["tablet, dark", 768, 1024, "dark"], ["desktop, dark", 1440, 900, "dark"], ["desktop, light", 1280, 800, "light"]] as const) for (const [group, paths] of Object.entries(PAGES)) {
+  test(`${group} fit, are accessible and log no errors: ${name}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height }, colorScheme, hasTouch: width < 800, reducedMotion: "reduce" });
+    await context.addCookies([{ name: "tasknova_demo", value: "1", url: baseURL! }]);
+    const page = await context.newPage();
+    const problems: string[] = [];
+    let path = "";
+    page.on("pageerror", (e) => problems.push(`${path}: ${e.message}`));
+    page.on("console", (m) => { if (m.type() === "error") problems.push(`${path}: ${m.text()}`); });
+    for (path of paths) {
+      await page.goto(path);
+      await page.getByRole("heading", { level: 1 }).first().waitFor();
+      await page.waitForLoadState("networkidle");
+      const spill = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth);
+      if (spill > 0) problems.push(`${path}: content is ${spill}px wider than the screen`);
+      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      for (const v of violations) problems.push(`${path}: ${v.id} (${v.nodes.length}) ${v.nodes[0]!.target} ${v.nodes[0]!.any[0]?.message ?? ""}`);
+    }
+    await context.close();
+    expect(problems).toEqual([]);
+  });
+}
+
+test("the landing page keeps its promises above the fold", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your goals deserve more than a checklist.");
+  for (const name of ["Start Your Journey", "Explore Features"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
+  for (const src of ["/preview-dark.png", "/preview-light.png"]) expect((await page.request.get(src)).status()).toBe(200);
+});

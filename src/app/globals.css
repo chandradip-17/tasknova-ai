@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * TASKNOVA design tokens.
+ * Colour carries meaning: violet = NOVA and priority, blue = time and schedule.
+ * Everything else stays neutral so those two can be found at a glance.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --sunken: #eceef7;
+  --hover: rgb(40 48 100 / 0.05);
+  --line: rgb(34 42 90 / 0.12);
+  --line-strong: rgb(34 42 90 / 0.24);
+  --ink: #13172a;
+  --ink-2: #474f6e;
+  --ink-3: #5d6583;
+  --primary: #5f3ff0;
+  --primary-hover: #5030dc;
+  --on-primary: #ffffff;
+  --violet: #6a4ce2;
+  --violet-ink: #5232d6;
+  --violet-soft: rgb(106 76 226 / 0.1);
+  --blue: #257de0;
+  --blue-ink: #175cb4;
+  --block: #1d6bc6; /* fill behind white text */
+  --blue-soft: rgb(37 125 224 / 0.11);
+  --good: #0a7650;
+  --good-soft: rgb(12 143 99 / 0.11);
+  --warn: #9a5b00;
+  --warn-soft: rgb(222 146 20 / 0.16);
+  --danger: #c6303a;
+  --danger-soft: rgb(198 48 58 / 0.1);
+  --chart-1: #6a4ce2;
+  --chart-2: #00b894;
+  --chart-3: #f47230;
+  --shadow: 0 1px 2px rgb(24 30 70 / 0.05), 0 8px 24px -12px rgb(24 30 70 / 0.14);
+  --shadow-lg: 0 24px 64px -20px rgb(24 30 70 / 0.32);
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-num: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0e1b;
+  --raised: #12172a;
+  --overlay: #181e35;
+  --sunken: #0e1323;
+  --hover: rgb(160 172 230 / 0.07);
+  --line: rgb(158 170 224 / 0.13);
+  --line-strong: rgb(158 170 224 / 0.28);
+  --ink: #edf0fb;
+  --ink-2: #b0b8d5;
+  --ink-3: #8b94b5;
+  --primary: #6d4bf8;
+  --primary-hover: #7d5eff;
+  --violet: #8f79ff;
+  --violet-ink: #b3a3ff;
+  --violet-soft: rgb(143 121 255 / 0.15);
+  --blue: #338ced;
+  --blue-ink: #84b9f3;
+  --block: #2a6fc4;
+  --blue-soft: rgb(51 140 237 / 0.16);
+  --good: #3ecf9a;
+  --good-soft: rgb(62 207 154 / 0.13);
+  --warn: #f3b552;
+  --warn-soft: rgb(243 181 82 / 0.14);
+  --danger: #ff8087;
+  --danger-soft: rgb(255 128 135 / 0.13);
+  --chart-1: #8f79ff;
+  --chart-2: #00a888;
+  --chart-3: #e76624;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 32px 80px -24px rgb(0 0 0 / 0.75);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-violet: var(--violet);
+  --color-violet-ink: var(--violet-ink);
+  --color-violet-soft: var(--violet-soft);
+  --color-blue: var(--blue);
+  --color-blue-ink: var(--blue-ink);
+  --color-block: var(--block);
+  --color-blue-soft: var(--blue-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-num);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), [role="button"], summary, select, label:has(input) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--violet-soft); }
+  ::placeholder { color: var(--ink-3); opacity: 1; }
+  dialog { color: inherit; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility card { background: var(--raised); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+@utility scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+@utility field {
+  width: 100%;
+  min-height: 2.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--line-strong);
+  background: var(--sunken);
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s, background-color 0.15s;
+  &:hover { border-color: var(--ink-3); }
+  &:focus-visible { outline: 2px solid var(--violet); outline-offset: 0; border-color: transparent; }
+  &[aria-invalid="true"] { border-color: var(--danger); }
+  @media (max-width: 640px) { font-size: 1rem; } /* stops iOS zooming on focus */
+}
+
+/* Modal surfaces use the native <dialog>: focus trapping and Escape come from the browser. */
+.modal { margin: auto; padding: 0; border: 1px solid var(--line); background: var(--overlay); box-shadow: var(--shadow-lg); border-radius: 1.25rem; max-height: min(88dvh, 60rem); overflow: auto; opacity: 0; transform: translateY(8px) scale(0.985); transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out), overlay 0.18s allow-discrete, display 0.18s allow-discrete; }
+.modal[open] { opacity: 1; transform: none; }
+.modal::backdrop { background: rgb(6 8 18 / 0); transition: background-color 0.18s, overlay 0.18s allow-discrete, display 0.18s allow-discrete; }
+.modal[open]::backdrop { background: rgb(6 8 18 / 0.56); }
+.sheet { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-radius: 1.25rem 0 0 1.25rem; transform: translateX(24px); }
+@starting-style {
+  .modal[open] { opacity: 0; transform: translateY(8px) scale(0.985); }
+  .sheet[open] { transform: translateX(24px); }
+  .modal[open]::backdrop { background: rgb(6 8 18 / 0); }
+}
+@media (max-width: 640px) {
+  .sheet { width: 100%; max-width: 100%; border-radius: 0; }
+}
+
+.skeleton { background: linear-gradient(90deg, var(--hover) 25%, var(--line) 50%, var(--hover) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 0.5rem; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.rise { animation: rise 0.4s var(--ease-out) backwards; }
+
+/* NOVA's replies: a small markdown subset */
+.prose-nova > * + * { margin-top: 0.625rem; }
+.prose-nova ul, .prose-nova ol { padding-left: 1.25rem; display: grid; gap: 0.25rem; }
+.prose-nova ul { list-style: disc; }
+.prose-nova ol { list-style: decimal; }
+.prose-nova li::marker { color: var(--ink-3); }
+
+.recharts-surface:focus-visible, .recharts-wrapper :focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .card, .modal { border: 1px solid CanvasText; }
+}
+
+.trajectory { opacity: 0.6; stroke-dasharray: 1; animation: draw 1.6s var(--ease-out) backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
