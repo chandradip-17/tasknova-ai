@@ -135,7 +135,7 @@ export default function Landing() {
         <div className={`${wrap} flex flex-wrap items-center gap-x-8 gap-y-4 py-10`}>
           <div className="mr-auto"><Wordmark /><p className="mt-2 text-sm text-ink-3">Turn intentions into achievements.</p></div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-ink-2">
-            <a href="#features" className="hover:text-ink hover:underline">Features</a><a href="#faq" className="hover:text-ink hover:underline">Questions</a><a href="/demo" className="hover:text-ink hover:underline">Demo</a><LinkPlain href="/login">Log in</LinkPlain>
+            <a href="#features" className="hover:text-ink hover:underline">Features</a><a href="#faq" className="hover:text-ink hover:underline">Questions</a><a href="/demo" className="hover:text-ink hover:underline">Demo</a>{accountsConfigured && <LinkPlain href="/login">Log in</LinkPlain>}
           </nav>
         </div>
       </footer>

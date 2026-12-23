@@ -26,7 +26,7 @@ Import the repository. The defaults are right. Add these environment variables:
 
 | Variable | Needed for | Secret |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Links in emails | |
+| `NEXT_PUBLIC_SITE_URL` | Links in emails and link previews. Defaults to your Vercel production address. | |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Accounts | |
 | `ANTHROPIC_API_KEY` | AI answers | Yes |
 | `ANTHROPIC_MODEL` | Another model (optional) | |

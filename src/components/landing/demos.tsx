@@ -76,7 +76,7 @@ export function NovaDemo() {
         <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-violet-soft px-4 py-2.5">{ask}</p>
         <div key={ask} className="rise flex gap-3"><NovaStar className="mt-0.5 size-6 text-violet" /><div className="prose-nova min-w-0"><Markdown text={answer.reply} /></div></div>
       </div>
-      <p className="mt-5 border-t border-line pt-3 text-[0.8125rem] text-ink-3">Live answer from the built-in engine, using the sample workspace. With a Claude API key, NOVA writes its own replies and proposes changes you can accept.</p>
+      <p className="mt-5 border-t border-line pt-3 text-[0.8125rem] text-ink-3">Live answer from the built-in engine, using the sample workspace. When a Claude model is connected, NOVA writes its own replies.</p>
     </div>
   );
 }

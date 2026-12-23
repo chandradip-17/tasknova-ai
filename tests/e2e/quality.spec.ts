@@ -33,3 +33,13 @@ test("the landing page keeps its promises above the fold", async ({ page }) => {
   for (const name of ["Start Your Journey", "Explore Features"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
   for (const src of ["/preview-dark.png", "/preview-light.png"]) expect((await page.request.get(src)).status()).toBe(200);
 });
+
+test("a shared link has a preview image, icons and crawler files that load", async ({ page, baseURL }) => {
+  await page.goto("/");
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(new URL(image!).origin).toBe(baseURL);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  const { icons } = await (await page.request.get("/manifest.webmanifest")).json();
+  for (const url of [image!, "/favicon.ico", "/icon.svg", "/robots.txt", "/sitemap.xml", ...icons.map((i: { src: string }) => i.src), await page.locator('link[rel="apple-touch-icon"]').getAttribute("href")]) expect((await page.request.get(url)).status(), url).toBe(200);
+  expect(await (await page.request.get("/robots.txt")).text()).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
+});

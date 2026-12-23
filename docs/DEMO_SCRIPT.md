@@ -4,7 +4,7 @@
 
 - Run the production build: `npm run build`, then `npm start`.
 - Open `/demo` at 1280 by 800 or larger. Press the restart button in the guide for fresh sample data.
-- **Present during the sample working day, 9:00 to 18:00 local time.** After that, today has no free hours. If you must present later, press the next-day arrow in the planner.
+- Any time of day works: the sample day stretches into the evening and covers weekends. After about 22:00 little of today is left, so press the next-day arrow in the planner.
 - Run it on your own laptop and the demo needs no internet, except for live AI. For live AI, set `ANTHROPIC_API_KEY` and `DEMO_AI_ENABLED=true` and rehearse with the venue's network. If it fails, the built-in engine answers and the story still works.
 
 ## The story

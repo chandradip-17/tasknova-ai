@@ -12,8 +12,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "TASKNOVA: turn intentions into achievements", template: "%s | TASKNOVA" },
   description: "TASKNOVA turns ambitious goals into achievable daily actions: plans you approve, priorities that explain themselves and a schedule that fits your real day.",
-  icons: { icon: "/icon.svg" },
-  openGraph: { title: "TASKNOVA", description: "Your goals deserve more than a checklist.", type: "website" },
+  icons: { icon: { url: "/icon.svg", type: "image/svg+xml" }, apple: "/apple-icon.png" },
+  openGraph: { title: "TASKNOVA", siteName: "TASKNOVA", description: "Your goals deserve more than a checklist.", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0a0e1b" }, { media: "(prefers-color-scheme: light)", color: "#f5f6fb" }] };

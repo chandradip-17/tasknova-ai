@@ -19,7 +19,12 @@ const csp = [
   "object-src 'none'",
 ].join("; ");
 
+// The public address, for link previews and e-mails. Vercel supplies its own when none is set.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   // The end-to-end suite builds beside a running dev server, into its own folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,

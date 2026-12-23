@@ -40,7 +40,7 @@ Everything optional has a real fallback, and the interface says which one you're
 
 | Service | With it | Without it |
 |---|---|---|
-| Supabase | Accounts, sync, storage | The demo works in full. Sign-up explains that accounts aren't set up. |
+| Supabase | Accounts, sync, storage | The demo works in full. Sign-up says accounts aren't open yet, and workspace links open the demo. |
 | Claude API | NOVA writes plans, answers and reviews | The built-in engine does, using templates and rules, and is labelled |
 | Web Push keys | Notifications when the app is closed | In-app notifications |
 | Resend | Daily email | The setting is unavailable |
@@ -67,6 +67,7 @@ The default model is `claude-opus-5-6`, which requires 30-day data retention on 
 ```bash
 npm run check      # types, lint, unit, database and API tests
 npm run test:e2e   # production build, then real browser tests (needs Chrome installed)
+E2E_BASE_URL=https://your-site npx playwright test demo quality   # the same tests against a deployed site
 ```
 
 | Suite | What it proves |

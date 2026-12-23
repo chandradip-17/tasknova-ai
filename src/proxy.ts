@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { accountsConfigured, DEMO_COOKIE, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/core/public-env";
+import { accountsConfigured, DEMO_COOKIE, DEMO_COOKIE_OPTIONS, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/core/public-env";
 
 /**
  * Refreshes the session cookie and keeps signed-out visitors out of the workspace.
@@ -12,7 +12,14 @@ export async function proxy(request: NextRequest) {
   const demo = request.cookies.has(DEMO_COOKIE);
   const to = (path: string) => NextResponse.redirect(new URL(path, request.url));
 
-  if (!accountsConfigured) return needsAccount && !demo ? to("/login") : NextResponse.next();
+  if (!accountsConfigured) {
+    if (!needsAccount || demo) return NextResponse.next();
+    // There is nothing to sign in to here, so a shared workspace link opens the sample workspace.
+    request.cookies.set(DEMO_COOKIE, "1");
+    const sample = NextResponse.next({ request });
+    sample.cookies.set(DEMO_COOKIE, "1", DEMO_COOKIE_OPTIONS);
+    return sample;
+  }
 
   let response = NextResponse.next({ request });
   const client = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

@@ -27,6 +27,8 @@ test("sign up, set up, work, sign out and find it all again", async ({ page }) =
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insights");
   await expect(page.getByText("Launch Lumen")).toHaveCount(0);
   await page.goto("/app/tasks");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tasks");
+  await expect(page.getByRole("button", { name: "New task" }).first()).toBeEnabled();
   await page.keyboard.press("n");
   await page.getByRole("dialog").getByRole("textbox").first().fill("Write the report");
   await page.keyboard.press("Enter");

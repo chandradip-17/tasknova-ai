@@ -34,8 +34,9 @@ const Problem = ({ text }: { text: string | null }) => (text ? <p role="alert" c
 
 function NotConfigured() {
   return (
-    <div className="mt-6 grid gap-4">
-      <p className="flex gap-3 rounded-xl bg-sunken p-4 text-sm text-ink-2"><Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span>Accounts aren&apos;t set up on this copy of TASKNOVA yet. They need a Supabase project; the README has the steps. The demo has every feature and needs no account.</span></p>
+    <div className="grid gap-4">
+      <div className="mb-2"><Heading title="Accounts aren’t open yet" /></div>
+      <p className="flex gap-3 rounded-xl bg-sunken p-4 text-sm text-ink-2"><Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span>The demo has every feature. Your changes stay in this browser, and there is nothing to sign up for.</span></p>
       <a href="/demo" className={buttonClass("primary", "lg", "w-full")}>Open the demo</a>
     </div>
   );
@@ -80,11 +81,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     if (failed) { setError(explain(failed)); setBusy(null); }
   }
 
+  if (!accountsConfigured) return <NotConfigured />;
   if (sent) return <Sent title="Check your email">We sent a link to {email}. Open it to finish setting up your account.</Sent>;
   return (
     <>
       <Heading title={signup ? "Start your journey" : "Welcome back"}>{signup ? <>Already have an account? <Link className="font-medium text-violet-ink hover:underline" href="/login">Log in</Link></> : <>New here? <Link className="font-medium text-violet-ink hover:underline" href="/signup">Create an account</Link></>}</Heading>
-      {!accountsConfigured ? <NotConfigured /> : (
         <form noValidate className="mt-7 grid gap-4" onSubmit={submit}>
           {GOOGLE_ENABLED && <><Button size="lg" className="w-full" loading={busy === "google"} onClick={google}>Continue with Google</Button><p className="text-center text-sm text-ink-3">or use your email</p></>}
           <Problem text={error} />
@@ -95,7 +96,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {!signup && <Link href="/forgot-password" className="justify-self-center text-sm text-ink-2 hover:text-ink hover:underline">Forgot your password?</Link>}
           <p className="text-center text-sm text-ink-3">Just looking? <a href="/demo" className="font-medium text-violet-ink hover:underline">Try the demo</a></p>
         </form>
-      )}
     </>
   );
 }
@@ -105,11 +105,11 @@ export function ForgotForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  if (!accountsConfigured) return <NotConfigured />;
   if (sent) return <Sent title="Check your email">If {email} has an account, a reset link is on its way.</Sent>;
   return (
     <>
       <Heading title="Reset your password">We&apos;ll email you a link to choose a new one.</Heading>
-      {!accountsConfigured ? <NotConfigured /> : (
         <form noValidate className="mt-7 grid gap-4" onSubmit={async (e) => {
           e.preventDefault();
           if (!EMAIL.test(email)) return setError("Enter an email address, like you@example.com.");
@@ -122,7 +122,6 @@ export function ForgotForm() {
           <Button type="submit" variant="primary" size="lg" loading={busy}>Send the link</Button>
           <Link href="/login" className="justify-self-center text-sm text-ink-2 hover:underline">Back to log in</Link>
         </form>
-      )}
     </>
   );
 }
@@ -134,7 +133,7 @@ export function ResetForm() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { if (accountsConfigured) void browserClient().auth.getUser().then(({ data }) => setSession(data.user ? "ok" : "none")); }, []);
 
-  if (!accountsConfigured) return <><Heading title="Choose a new password" /><NotConfigured /></>;
+  if (!accountsConfigured) return <NotConfigured />;
   if (session === "checking") return <p role="status" className="text-ink-2">Checking your link…</p>;
   if (session === "none") return <><Heading title="This link has expired">Reset links work once, for a short time.</Heading><LinkButton href="/forgot-password" variant="primary" size="lg" className="mt-6">Send a new link</LinkButton></>;
   return (

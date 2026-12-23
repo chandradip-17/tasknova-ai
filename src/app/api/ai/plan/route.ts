@@ -53,6 +53,6 @@ export const POST = route(async (request): Promise<PlanResponse> => {
   return {
     ...sanitisePlan(templatePlan(body.goal, body.days ?? undefined), prefs, today),
     source: "engine",
-    notice: provider ? "The AI model didn't answer in time, so this plan comes from a built-in template." : "This plan comes from a built-in template. Connect an AI model for one written specifically for your goal.",
+    notice: provider ? "The AI model didn't answer in time, so this plan comes from a built-in template." : "This plan comes from a built-in template, not an AI model. Edit anything below to fit your goal.",
   };
 });
