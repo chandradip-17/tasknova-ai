@@ -85,3 +85,15 @@ test("a new password can be requested, and expired links are explained", async (
   await expect(page).toHaveURL(/\/login\?error=link/);
   await expect(page.getByText(/expired or was already used/)).toBeVisible();
 });
+
+test("work added on another device shows up on coming back to the tab", async ({ page }) => {
+  await signUp(page, "Lee");
+  await page.getByRole("button", { name: "Skip setup" }).click();
+  await expect(page).toHaveURL(/\/app/);
+  await page.goto("/app/tasks");
+  await expect(page.getByRole("button", { name: "New task" }).first()).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  await page.request.post("/api/rpc", { data: { op: "createTask", input: { title: "Added on my phone" } } });
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page.getByText("Added on my phone", { exact: true })).toBeVisible();
+});

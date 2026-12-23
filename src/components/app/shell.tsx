@@ -91,9 +91,13 @@ function useLiveSync(mode: Mode, ready: boolean) {
         if (mine && row.updated_at && Date.parse(mine.updated_at ?? "") === Math.floor(Date.parse(row.updated_at))) return;
         refresh();
       });
+      // Changes made before listening starts, or while a sleeping device was cut off, are never replayed: fetch them.
+      channel.on("system", {}, (message: { status?: string }) => { if (message.status === "ok") refresh(); });
       channel.subscribe();
     });
-    return () => { clearTimeout(timer); void client.removeChannel(channel); };
+    const back = () => { if (document.visibilityState === "visible") refresh(); };
+    document.addEventListener("visibilitychange", back);
+    return () => { clearTimeout(timer); document.removeEventListener("visibilitychange", back); void client.removeChannel(channel); };
   }, [ready, mode]);
 }
 
