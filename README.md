@@ -12,6 +12,7 @@ You need Node 20.9 or newer. No accounts or keys.
 
 ```bash
 npm install
+
 npm run dev
 ```
 
