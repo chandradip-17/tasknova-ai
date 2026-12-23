@@ -19,6 +19,8 @@ function explain(error: { code?: string; status?: number; message: string }): st
     case "weak_password": return "Choose a stronger password. Longer is better.";
     case "same_password": return "That's already your password. Choose a new one.";
     case "user_already_exists": return "There's already an account with this email. Log in instead.";
+    case "email_address_not_authorized": return "We can't send email to that address yet. You can still use the demo.";
+    case "over_email_send_rate_limit": return "We've sent as many emails as we can for now. Try again in an hour.";
   }
   if (error.status === 429) return "Too many attempts. Wait a minute, then try again.";
   return error.status && error.status >= 400 && error.status < 500 ? "That didn't work. Check the details and try again." : "We couldn't reach the sign-in service. Try again in a moment.";
